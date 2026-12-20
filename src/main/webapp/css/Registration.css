@@ -1,0 +1,520 @@
+@charset "UTF-8";
+/* ====================================================
+   QR読取履歴画面固有スタイル
+   目的：app-common.css にまとめた共通部品を土台に、検索フォーム・個数集計・読取履歴テーブルだけを調整する
+   注意：ヘッダー、フッター、一覧画面共通テーブルは app-common.css 側を使用する
+==================================================== */
+
+
+/* ====================================================
+   1. QR読取履歴フォームフレーム
+   ※ 検索フォーム・個数集計を同じ見た目にする
+==================================================== */
+
+fieldset.form-frame {
+    width: 100%;
+    border: 3px solid #37a29B !important;
+    border-radius: 14px;
+    padding: 28px 24px 22px 24px;
+    margin: 30px 0 18px 0;
+
+    background: linear-gradient(180deg, #ffffff 0%, #f1fbfa 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+fieldset.form-frame legend {
+    display: inline-block;
+    width: auto !important;
+    padding: 8px 24px;
+    margin-left: 10px;
+    margin-bottom: 0px;
+
+    color: #ffffff;
+    background: #37a29B;
+    border: 2px solid #37a29B;
+    border-radius: 20px;
+
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* 個数集計フレームだけ上余白を少し詰める */
+.summary-frame {
+    margin-top: 18px;
+}
+
+
+/* ====================================================
+   7. フレーム内説明文
+==================================================== */
+
+.frame-note {
+    margin-bottom: 20px;
+    padding: 10px 14px;
+
+    color: #1f4f4c;
+    background: #e4f7f5;
+    border-left: 6px solid #37a29B;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ====================================================
+   8. 検索フォーム入力エリア
+==================================================== */
+
+.search-form-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+}
+
+/* ラベル幅固定：文字数に関係なく揃える */
+.search-label {
+    width: 110px;
+    min-width: 110px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 0;
+    padding: 0 12px;
+
+    color: #ffffff;
+    background: #37a29B;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* セレクト幅固定 */
+.search-select {
+    width: 360px !important;
+    min-width: 360px;
+    height: 38px;
+
+    border: 2px solid #37a29B !important;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+/* 操作ボタン共通 */
+.action-button {
+    width: 90px;
+    min-width: 90px;
+    height: 38px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff !important;
+    background-color: rgb(0, 128, 255) !important;
+    border: 2px solid rgb(0, 128, 255) !important;
+    border-radius: 6px;
+
+    font-weight: bold;
+    white-space: nowrap;
+    text-decoration: none !important;
+}
+
+.action-button--search,
+.action-button--admin {
+    background-color: rgb(0, 128, 255) !important;
+    border: 2px solid rgb(0, 128, 255) !important;
+}
+
+.action-button--search:hover,
+.action-button--admin:hover {
+    background-color: #1f6f6a !important;
+    border-color: #1f6f6a !important;
+}
+
+.action-button--reset {
+    background-color: rgb(255, 0, 0) !important;
+    border: 2px solid rgb(255, 0, 0) !important;
+}
+
+.action-button--reset:hover {
+    background-color: #555555 !important;
+    border-color: #555555 !important;
+    color: #ffffff !important;
+}
+
+
+/* ====================================================
+   9. 個数集計：選択品番・選択項目
+==================================================== */
+
+.selected-info-area {
+    display: grid !important;
+    grid-template-columns: 110px 1fr 110px 1fr !important;
+    align-items: center !important;
+
+    width: 100% !important;
+    margin-bottom: 14px !important;
+
+    border: 2px solid #37a29B !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+
+    background: #ffffff !important;
+}
+
+.selected-info-label {
+    height: 38px !important;
+    padding: 0 12px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    color: #ffffff !important;
+    background: #37a29B !important;
+
+    font-size: 14px !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+.selected-info-value {
+    height: 38px !important;
+    padding: 0 16px !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    color: #333333 !important;
+    background: #ffffff !important;
+
+    border-right: 2px solid #37a29B !important;
+
+    font-size: 15px !important;
+    font-weight: bold !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.selected-info-value.workitem-value {
+    border-right: none !important;
+}
+
+.selected-info-value.no-selected {
+    color: #999999 !important;
+}
+
+
+/* ====================================================
+   10. 個数集計：本日・今月
+==================================================== */
+
+.summary-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+}
+
+.summary-box {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 18px;
+
+    border: 2px solid #37a29B;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.summary-label {
+    margin-bottom: 8px;
+
+    color: #1f4f4c;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.summary-value {
+    color: #d9534f;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.summary-value span {
+    margin-left: 4px;
+    color: #333333;
+    font-size: 15px;
+}
+
+/* ====================================================
+   10. 個数集計：本日・今月
+==================================================== */
+
+.summary-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.summary-box {
+    flex: 1;
+    min-width: 240px;
+    padding: 14px 18px;
+
+    border: 2px solid #37a29B;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.summary-label {
+    margin-bottom: 8px;
+
+    color: #1f4f4c;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.summary-value {
+    color: #d9534f;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.summary-value span {
+    margin-left: 4px;
+    color: #333333;
+    font-size: 15px;
+}
+
+
+/* ====================================================
+   11. 個数集計：月別 1月～12月
+==================================================== */
+
+.monthly-summary-title {
+    margin-top: 18px;
+    margin-bottom: 10px;
+    padding: 8px 14px;
+
+    color: #ffffff;
+    background: #37a29B;
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* 1月～12月をフォーム幅いっぱいに均等配置 */
+.monthly-summary-row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    width: 100%;
+}
+
+.monthly-summary-box {
+    min-width: 0;
+
+    border: 2px solid #37a29B;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+    text-align: center;
+}
+
+.monthly-label {
+    padding: 6px 4px;
+
+    color: #ffffff;
+    background: #37a29B;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.monthly-value {
+    padding: 8px 4px;
+
+    color: #d9534f;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.monthly-value span {
+    margin-left: 2px;
+    color: #333333;
+    font-size: 11px;
+}
+
+
+/* ====================================================
+   12. 一覧テーブルスクロール
+==================================================== */
+
+.table-scroll-area {
+    width: 100%;
+    max-width: 100%;
+    max-height: 200px;
+
+    overflow-y: auto;
+    overflow-x: auto;
+
+    margin: 18px 0;
+    padding: 0;
+
+    border: 3px solid #37a29B;
+    border-radius: 12px;
+    background: #ffffff;
+
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* テーブルは外枠を広げず、中だけ横スクロール */
+.table-scroll-area table {
+    width: max-content;
+    min-width: 100%;
+
+    margin: 0;
+    white-space: nowrap;
+
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Bootstrap の mt-2 余白でズレる場合の対策 */
+.table-scroll-area .table {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.table-scroll-area thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    color: #ffffff;
+    background: #37a29B;
+    border-bottom: 2px solid #1f6f6a;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table-scroll-area tbody td {
+    font-size: 13px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table-scroll-area tbody tr:nth-child(even) {
+    background-color: #f1fbfa;
+}
+
+.table-scroll-area tbody tr:hover {
+    background-color: #dff5f3;
+}
+
+
+/* ====================================================
+   13. スクロールバー
+==================================================== */
+
+.table-scroll-area::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.table-scroll-area::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.table-scroll-area::-webkit-scrollbar-thumb {
+    background: #37a29B;
+    border-radius: 10px;
+}
+
+.table-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: #1f6f6a;
+}
+
+
+/* ====================================================
+   14. レスポンシブ対応
+==================================================== */
+
+@media screen and (max-width: 1200px) {
+    .search-form-row {
+        flex-wrap: wrap;
+    }
+
+    .monthly-summary-row {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .search-form-row {
+        flex-wrap: wrap;
+    }
+
+    .search-label {
+        width: 100% !important;
+        min-width: 100% !important;
+    }
+
+    .search-select {
+        width: 100% !important;
+        min-width: 100% !important;
+    }
+
+    .action-button {
+        width: 100% !important;
+    }
+
+    .selected-info-area {
+        grid-template-columns: 1fr !important;
+    }
+
+    .selected-info-label,
+    .selected-info-value {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 38px !important;
+        border-right: none !important;
+        border-bottom: 2px solid #37a29B !important;
+    }
+
+    .selected-info-value.workitem-value {
+        border-bottom: none !important;
+    }
+
+    .summary-row {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-box {
+        min-width: 100% !important;
+    }
+
+    .monthly-summary-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

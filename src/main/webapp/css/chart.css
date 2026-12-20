@@ -1,0 +1,747 @@
+@charset "UTF-8";
+/* ==================================================
+   間隔管理図専用画面
+   目的：Excelの分析条件・集計値・管理図をタブレットでも確認しやすく表示する
+================================================== */
+
+.chart-page-container {
+    width: 100%;
+    max-width: none;
+    padding: 10px 24px 90px 24px;
+}
+
+/* ==================================================
+   分析条件
+   目的：必須条件と任意条件を分離し、誤った条件でのグラフ表示を防止する
+================================================== */
+.chart-search-panel {
+    margin-bottom: 18px;
+    padding: 14px 18px 18px 18px;
+    border: 2px solid #37a29B;
+    border-radius: 8px;
+    background: #f8fbfb;
+}
+
+.chart-search-panel legend {
+    width: auto;
+    margin: 0;
+    padding: 0 8px;
+    color: #1f6f6a;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.chart-search-note {
+    margin: 0 0 12px 0;
+    color: #555555;
+    font-size: 14px;
+}
+
+.chart-condition-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(170px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.chart-condition-item label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.chart-condition-item .form-control {
+    width: 100%;
+    min-height: 42px;
+}
+
+.required-mark {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #c62828;
+    color: #ffffff;
+    font-size: 11px;
+    vertical-align: 1px;
+}
+
+.chart-action-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.chart-search-button,
+.chart-reset-button {
+    min-width: 140px;
+    min-height: 42px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.chart-search-button {
+    border: 1px solid #1f6f6a;
+    background: #37a29B;
+    color: #ffffff;
+}
+
+.chart-search-button:hover,
+.chart-search-button:focus {
+    background: #1f6f6a;
+    color: #ffffff;
+}
+
+.chart-reset-button {
+    border: 1px solid #666666;
+    background: #ffffff;
+    color: #333333;
+}
+
+/* ==================================================
+   分析結果カード
+   目的：標準時間、実績、σ、稼働率をグラフを見る前に確認できるようにする
+================================================== */
+.chart-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.chart-summary-card {
+    min-height: 84px;
+    padding: 12px 14px;
+    border: 1px solid #cfd8dc;
+    border-top: 5px solid #37a29B;
+    border-radius: 7px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.chart-summary-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #5f6b72;
+    font-size: 13px;
+}
+
+.chart-summary-card strong {
+    color: #263238;
+    font-size: 22px;
+}
+
+.chart-summary-card.performance-good {
+    border-top-color: #009600;
+    background: #f2fff2;
+}
+
+.chart-summary-card.performance-good strong {
+    color: #008000;
+}
+
+.chart-summary-card.performance-low {
+    border-top-color: #d40000;
+    background: #fff4f4;
+}
+
+.chart-summary-card.performance-low strong {
+    color: #d40000;
+}
+
+/* ==================================================
+   グラフ表示
+   目的：大量データでも横幅を確保し、タブレットでは横スクロールで確認できるようにする
+================================================== */
+.chart-panel {
+    padding: 16px;
+    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chart-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.chart-panel-heading h2 {
+    margin: 0 0 3px 0;
+    font-size: 19px;
+}
+
+.chart-panel-heading p {
+    margin: 0;
+    color: #5f6b72;
+    font-size: 13px;
+}
+
+.chart-range-text {
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #fff7dc;
+    color: #6b5400;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* グラフの計算値は変えず、表示する実績点だけを切り替える操作エリア。 */
+.chart-display-switch {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid #cbdcdb;
+    border-radius: 7px;
+    background: #f6fbfa;
+}
+
+.chart-display-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chart-mode-button {
+    min-height: 40px;
+    padding: 7px 14px;
+    border: 1px solid #6e8886;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #365351;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.chart-mode-button span {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 7px;
+    border-radius: 12px;
+    background: #e6eeee;
+    font-size: 12px;
+}
+
+.chart-mode-button:hover,
+.chart-mode-button:focus {
+    border-color: #1f6f6a;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(55, 162, 155, 0.2);
+}
+
+.chart-mode-button.is-active {
+    border-color: #1f6f6a;
+    background: #1f6f6a;
+    color: #ffffff;
+}
+
+.chart-mode-button.is-active span {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.chart-mode-button:disabled {
+    border-color: #c6cece;
+    background: #ecefef;
+    color: #8a9494;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.chart-display-status {
+    margin: 9px 0 2px 0;
+    color: #244f4d;
+    font-weight: bold;
+}
+
+.chart-display-note {
+    margin: 0;
+    color: #647271;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.chart-scroll-area {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e3e7e9;
+    background: #ffffff;
+}
+
+#intervalControlChart {
+    display: block;
+    width: 100%;
+    min-width: 920px;
+    min-height: 440px;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    margin-top: 12px;
+    color: #444444;
+    font-size: 13px;
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chart-legend i {
+    display: inline-block;
+    width: 26px;
+    height: 5px;
+}
+
+.legend-band { height: 12px !important; background: rgba(200, 200, 255, 0.75); }
+.legend-average { background: #0070c0; }
+.legend-interval { background: #111111; }
+.legend-outlier { width: 10px !important; height: 10px !important; border-radius: 50%; background: #ff0000; }
+.legend-standard { border-top: 3px dashed #e60000; background: transparent; }
+.legend-limit { border-top: 3px dashed #f8b400; background: transparent; }
+
+.chart-empty-guide {
+    margin-top: 22px;
+    padding: 42px 20px;
+    border: 2px dashed #b8c5c5;
+    border-radius: 8px;
+    background: #fafcfc;
+    color: #566262;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ==================================================
+   用語・計算根拠・例題
+   目的：統計知識がない利用者でも、グラフの線と表示値の根拠を確認できるようにする
+================================================== */
+.chart-explanation-panel {
+    margin-top: 22px;
+    padding: 20px;
+    border: 2px solid #b7d7d5;
+    border-radius: 10px;
+    background: #f7fbfb;
+}
+
+.chart-explanation-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.chart-explanation-heading h2 {
+    margin: 0 0 4px 0;
+    color: #174f4c;
+    font-size: 23px;
+}
+
+.chart-explanation-heading p {
+    margin: 0;
+    color: #526363;
+}
+
+.chart-explanation-icon {
+    display: inline-flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #37a29B;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.calculation-overview,
+.calculation-evidence,
+.worked-example {
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid #d4e2e2;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.calculation-overview h3,
+.calculation-evidence h3,
+.worked-example h3,
+.explanation-card h3 {
+    margin: 0 0 12px 0;
+    color: #1f6f6a;
+    font-size: 19px;
+}
+
+.calculation-flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(145px, 1fr));
+    gap: 22px;
+}
+
+.calculation-step {
+    position: relative;
+    min-height: 150px;
+    padding: 16px 12px 12px 12px;
+    border: 1px solid #b8d6d4;
+    border-top: 5px solid #37a29B;
+    border-radius: 8px;
+    background: #f8fcfc;
+    text-align: center;
+}
+
+.calculation-step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 52px;
+    right: -20px;
+    color: #37a29B;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.calculation-step-number,
+.formula-card-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-bottom: 7px;
+    border-radius: 50%;
+    background: #1f6f6a;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.calculation-step strong {
+    display: block;
+    color: #244f4d;
+    font-size: 16px;
+}
+
+.calculation-step p {
+    margin: 7px 0 0 0;
+    color: #566666;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.explanation-visual-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.explanation-card {
+    padding: 18px;
+    border: 1px solid #d4e2e2;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.explanation-card > p {
+    margin: 0 0 8px 0;
+    color: #566262;
+    line-height: 1.6;
+}
+
+.control-chart-picture svg,
+.example-timeline-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: sans-serif;
+}
+
+.explanation-svg-bg { fill: #fbfdfd; stroke: #d5e1e1; }
+.explanation-sigma-band { fill: rgba(183, 202, 255, 0.55); }
+.explanation-limit-line { stroke: #f0a800; stroke-width: 3; stroke-dasharray: 8 6; }
+.explanation-average-line { stroke: #0070c0; stroke-width: 3; }
+.explanation-interval-line { fill: none; stroke: #222222; stroke-width: 3; }
+.explanation-normal-points circle { fill: #222222; }
+.explanation-outlier-point { fill: #e00000; stroke: #ffffff; stroke-width: 2; }
+.control-chart-picture svg text { fill: #344646; font-size: 14px; font-weight: bold; }
+.control-chart-picture svg .explanation-band-label { fill: #405aa6; font-size: 13px; }
+.control-chart-picture svg .explanation-outlier-label { fill: #c00000; font-size: 13px; }
+.control-chart-picture svg .explanation-axis-label { fill: #657474; font-size: 13px; }
+
+.explanation-caution {
+    padding: 10px 12px;
+    border-left: 5px solid #f0a800;
+    background: #fff9e7;
+    color: #65520c !important;
+    font-weight: bold;
+}
+
+.glossary-card dl {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    margin: 0;
+    border-top: 1px solid #dce5e5;
+}
+
+.glossary-card dt,
+.glossary-card dd {
+    margin: 0;
+    padding: 9px 8px;
+    border-bottom: 1px solid #dce5e5;
+}
+
+.glossary-card dt {
+    color: #1f6f6a;
+    font-weight: bold;
+}
+
+.glossary-card dd {
+    color: #4d5d5d;
+    line-height: 1.5;
+}
+
+.calculation-source-summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 12px;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    background: #eaf6f5;
+}
+
+.calculation-source-summary strong {
+    grid-row: 1 / 3;
+    align-self: center;
+    color: #1f6f6a;
+}
+
+.calculation-source-summary small {
+    color: #687777;
+}
+
+.formula-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.formula-card {
+    position: relative;
+    min-height: 230px;
+    padding: 16px;
+    border: 1px solid #d2dddd;
+    border-radius: 8px;
+    background: #fcfefe;
+}
+
+.formula-card-number {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
+}
+
+.formula-card h4 {
+    margin: 0 34px 10px 0;
+    color: #244f4d;
+    font-size: 17px;
+}
+
+.formula-card > strong {
+    display: block;
+    margin: 10px 0;
+    color: #004f98;
+    font-size: 20px;
+}
+
+.formula-card p {
+    margin: 7px 0;
+    color: #566262;
+    line-height: 1.55;
+}
+
+.formula-expression,
+.formula-range {
+    padding: 8px 9px;
+    border-radius: 5px;
+    background: #eef4f8;
+    color: #2e4c61 !important;
+    overflow-wrap: anywhere;
+}
+
+.formula-range {
+    background: #f2f0ff;
+    color: #50488b !important;
+    font-weight: bold;
+}
+
+.worked-example > p {
+    margin: 0 0 12px 0;
+    color: #566262;
+}
+
+.worked-example-layout {
+    display: grid;
+    grid-template-columns: minmax(360px, 0.95fr) minmax(420px, 1.05fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.example-timeline-wrap {
+    overflow-x: auto;
+    border: 1px solid #dce5e5;
+    border-radius: 8px;
+    background: #fbfdfd;
+}
+
+.example-timeline-wrap svg {
+    min-width: 560px;
+}
+
+.example-timeline-line { stroke: #8ba6a4; stroke-width: 5; }
+.example-interval-arrow { stroke: #37a29B; stroke-width: 3; }
+.example-arrow-head { fill: #37a29B; }
+.example-time-point { fill: #ffffff; stroke: #1f6f6a; stroke-width: 6; }
+.example-timeline-wrap text { fill: #344646; font-size: 18px; font-weight: bold; }
+.example-timeline-wrap .example-interval-label { fill: #1f6f6a; font-size: 16px; }
+.example-timeline-wrap .example-note-label { fill: #6a7777; font-size: 14px; font-weight: normal; }
+
+.example-calculation-list {
+    margin: 0;
+    padding: 12px 14px 12px 38px;
+    border: 1px solid #dce5e5;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.example-calculation-list li {
+    margin: 0 0 7px 0;
+    color: #4d5d5d;
+    line-height: 1.5;
+}
+
+.example-calculation-list li:last-child {
+    margin-bottom: 0;
+}
+
+.example-conclusion {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-left: 6px solid #37a29B;
+    border-radius: 5px;
+    background: #edf8f7;
+}
+
+.example-conclusion strong {
+    color: #1f6f6a;
+}
+
+.example-conclusion p {
+    margin: 4px 0 0 0;
+    color: #465858;
+    line-height: 1.6;
+}
+
+/* タブレットでは条件を2列にして、入力欄とボタンの押し間違いを防止する。 */
+@media (max-width: 1100px) {
+    .chart-condition-grid {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+    }
+
+    .chart-summary-grid {
+        grid-template-columns: repeat(3, minmax(150px, 1fr));
+    }
+
+    .calculation-flow,
+    .formula-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calculation-step::after {
+        display: none;
+    }
+
+    .explanation-visual-grid,
+    .worked-example-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .chart-page-container {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .chart-condition-grid,
+    .chart-summary-grid,
+    .calculation-flow,
+    .formula-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-action-row,
+    .chart-panel-heading {
+        flex-direction: column;
+    }
+
+    .chart-search-button,
+    .chart-reset-button {
+        width: 100%;
+    }
+
+    .chart-display-buttons {
+        flex-direction: column;
+    }
+
+    .chart-mode-button {
+        width: 100%;
+        border-radius: 6px;
+    }
+
+    .chart-explanation-panel,
+    .calculation-overview,
+    .calculation-evidence,
+    .worked-example,
+    .explanation-card {
+        padding: 12px;
+    }
+
+    .chart-explanation-heading {
+        align-items: flex-start;
+    }
+
+    .glossary-card dl {
+        grid-template-columns: 1fr;
+    }
+
+    .glossary-card dt {
+        padding-bottom: 2px;
+        border-bottom: 0;
+    }
+
+    .glossary-card dd {
+        padding-top: 2px;
+    }
+
+    .calculation-source-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .calculation-source-summary strong {
+        grid-row: auto;
+    }
+}

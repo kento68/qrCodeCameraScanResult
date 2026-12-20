@@ -1,0 +1,753 @@
+@charset "UTF-8";
+/* ==================================================
+   作業者比較画面
+   目的：同一品番・同一作業項目の実績を、作業者ごとに横並びで確認する
+================================================== */
+
+.worker-comparison-page {
+    width: 100%;
+    max-width: none;
+    padding: 10px 24px 90px 24px;
+    color: #273238;
+}
+
+/* ==================================================
+   比較条件
+   目的：比較軸となる品番・作業項目と、期間・作業者を1か所で指定する
+================================================== */
+.comparison-condition-panel {
+    margin: 0 0 18px 0;
+    padding: 18px 20px 20px;
+    border: 1px solid #b8cbcd;
+    border-top: 4px solid #247c76;
+    border-radius: 4px;
+    background: #f7faf9;
+}
+
+.comparison-condition-panel legend {
+    width: auto;
+    margin: 0;
+    padding: 0 8px;
+    color: #1f6f6a;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.comparison-condition-panel .form-control {
+    border-color: #aebfc2;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #263238;
+}
+
+.comparison-condition-panel .form-control:focus {
+    border-color: #176d69;
+    box-shadow: 0 0 0 3px rgba(36, 124, 118, .17);
+}
+
+.comparison-condition-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(150px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.comparison-condition-item label,
+.worker-multiple-select > label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.comparison-condition-item .form-control {
+    width: 100%;
+    min-height: 42px;
+}
+
+.worker-selection-row {
+    display: grid;
+    grid-template-columns: minmax(220px, .9fr) minmax(300px, 1.4fr) minmax(210px, .8fr);
+    gap: 18px;
+    align-items: start;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #c8dbd9;
+}
+
+.comparison-mode-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.comparison-radio {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #9eb5b3;
+    border-radius: 6px;
+    background: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.comparison-radio input {
+    width: 18px;
+    height: 18px;
+    margin-right: 7px;
+    accent-color: #247c76;
+}
+
+.comparison-radio:has(input:checked) {
+    border-color: #247c76;
+    background: #e2f0ee;
+    color: #175a55;
+}
+
+.comparison-rank-setting > label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.comparison-rank-setting .form-control {
+    width: 100%;
+    min-height: 42px;
+}
+
+.worker-multiple-select {
+    position: relative;
+}
+
+.worker-multiple-select select {
+    width: 100%;
+    min-height: 132px;
+    padding: 5px;
+}
+
+.worker-multiple-select option {
+    min-height: 27px;
+    padding: 4px 7px;
+}
+
+.worker-selection-status {
+    display: block;
+    margin-top: 5px;
+    color: #5a666b;
+    font-size: 13px;
+}
+
+.comparison-search-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.comparison-search-button,
+.comparison-reset-button {
+    min-width: 140px;
+    min-height: 42px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.comparison-search-button {
+    border: 1px solid #1f6f6a;
+    background: #37a29b;
+    color: #ffffff;
+}
+
+.comparison-search-button:hover,
+.comparison-search-button:focus {
+    background: #1f6f6a;
+    color: #ffffff;
+}
+
+.comparison-reset-button {
+    border: 1px solid #666666;
+    background: #ffffff;
+    color: #333333;
+}
+
+/* ==================================================
+   比較結果表
+   目的：作業者を横方向、比較指標を縦方向へ固定して数値差を確認する
+================================================== */
+.comparison-result-section,
+.worker-detail-section {
+    margin-top: 26px;
+}
+
+.comparison-section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #37a29b;
+}
+
+.comparison-section-heading h2 {
+    margin: 0 0 3px 0;
+    color: #263238;
+    font-size: 20px;
+}
+
+.comparison-section-heading p {
+    margin: 0;
+    color: #5f6b72;
+    font-size: 14px;
+}
+
+.comparison-count {
+    min-width: 64px;
+    padding: 6px 10px;
+    border: 1px solid #9eb5b3;
+    border-radius: 5px;
+    background: #f3f8f7;
+    color: #244f4d;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 結果の表示方式は検索条件に影響させず、同じ集計値を切り替える。 */
+.comparison-view-switch {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    max-width: 100%;
+    margin: 16px 0 20px;
+    border: 1px solid #93acad;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.comparison-view-button {
+    min-width: 120px;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 0;
+    border-right: 1px solid #93acad;
+    background: #ffffff;
+    color: #315458;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.comparison-view-button:last-child { border-right: 0; }
+.comparison-view-button.is-active { background: #215d60; color: #ffffff; }
+.comparison-view-button:focus-visible { outline: 3px solid #d59437; outline-offset: -3px; }
+.comparison-view-panel[hidden] { display: none !important; }
+
+/* 相対順位の色は時間面のみの判定を表し、個人の総合評価を意味しない。 */
+.ranking-section {
+    border-top: 1px solid #b9c9ca;
+    border-bottom: 1px solid #b9c9ca;
+    background: #ffffff;
+}
+
+.ranking-headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 18px;
+    padding: 15px 16px;
+    background: #eef4f3;
+}
+
+.ranking-headline h3 { margin: 0; color: #204547; font-size: 18px; }
+.ranking-headline p { margin: 0; color: #45595b; font-size: 14px; }
+.ranking-unavailable { margin: 12px 16px; color: #8a5720; font-weight: bold; }
+.ranking-list { padding: 0 16px; }
+.ranking-row {
+    display: grid;
+    grid-template-columns: 66px minmax(160px, 1fr) minmax(125px, auto) minmax(130px, auto) 90px auto;
+    align-items: center;
+    gap: 10px 14px;
+    min-height: 60px;
+    border-bottom: 1px solid #e1e7e8;
+}
+.ranking-row:last-child { border-bottom: 0; }
+.ranking-position {
+    display: inline-grid;
+    place-items: center;
+    min-height: 32px;
+    border: 1px solid #abc1c3;
+    border-radius: 4px;
+    color: #294a50;
+    font-weight: bold;
+}
+.ranking-position.rank-first { border-color: #d1a046; background: #fff3d9; color: #714b0d; }
+.ranking-position.not-ranked { background: #f1f3f3; color: #687678; }
+.ranking-worker-name {
+    width: fit-content;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: #176a68;
+    text-align: left;
+    font-weight: bold;
+    cursor: pointer;
+}
+.ranking-worker-name:hover, .ranking-worker-name:focus { text-decoration: underline; }
+.ranking-value { font-size: 18px; font-weight: bold; font-variant-numeric: tabular-nums; }
+.ranking-assessment { color: #384e52; font-weight: bold; }
+.ranking-assessment.assessment-favorable { color: #13675b; }
+.ranking-assessment.assessment-unfavorable { color: #a45622; }
+.ranking-difference { color: #5c6c6f; font-variant-numeric: tabular-nums; text-align: right; }
+.ranking-sample-note { color: #9a5a1d; font-size: 12px; white-space: nowrap; }
+.ranking-caution { margin: 0; padding: 12px 16px; border-top: 1px solid #e1e7e8; color: #5e6c6f; font-size: 13px; }
+
+/* 算式と今回の実数を対で示し、順位の根拠を追えるようにする。 */
+.comparison-evidence { margin-top: 30px; }
+.calculation-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #ccd8d9; border: 1px solid #ccd8d9; }
+.calculation-steps > div { min-width: 0; padding: 15px 17px; background: #f7faf9; }
+.calculation-steps span { display: inline-block; margin-right: 10px; color: #b16d20; font-weight: bold; }
+.calculation-steps strong { color: #234a4c; }
+.calculation-steps p { margin: 8px 0 0; color: #536367; line-height: 1.6; }
+.evidence-details { margin-top: 14px; border: 1px solid #c3d0d1; background: #ffffff; }
+.evidence-details summary { padding: 12px 15px; background: #eaf2f1; color: #205956; font-weight: bold; cursor: pointer; }
+.evidence-table-wrap { width: 100%; overflow-x: auto; }
+.evidence-table { width: 100%; min-width: 1000px; border-collapse: collapse; }
+.evidence-table th, .evidence-table td { padding: 10px 12px; border-top: 1px solid #d9e1e2; text-align: right; white-space: nowrap; }
+.evidence-table th:first-child { text-align: left; }
+.evidence-table thead th { background: #f3f6f6; color: #3a5154; font-size: 13px; }
+/* 集計対象外と要確認の列は、意味を2行で示して誤読を防ぐ。 */
+.diagnostics-details { margin-top: 10px; }
+.diagnostics-table { min-width: 800px; }
+.diagnostics-table thead th { line-height: 1.5; }
+.calculation-notes { margin-top: 16px; padding: 3px 16px; border-left: 4px solid #ba8235; background: #fbfaf6; }
+.calculation-notes p { margin: 10px 0; color: #485558; line-height: 1.6; }
+
+.comparison-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #bcc8cc;
+    background: #ffffff;
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.comparison-table th,
+.comparison-table td {
+    min-width: 180px;
+    padding: 10px 12px;
+    border-right: 1px solid #d5dde0;
+    border-bottom: 1px solid #d5dde0;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.comparison-table thead th {
+    position: sticky;
+    top: 50px;
+    z-index: 3;
+    background: #273b3a;
+    color: #ffffff;
+}
+
+.comparison-table th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    width: 190px;
+    min-width: 190px;
+    background: #e8f2f1;
+    color: #263238;
+    text-align: left;
+    font-weight: bold;
+}
+
+.comparison-table thead th:first-child {
+    z-index: 5;
+    background: #1f6f6a;
+    color: #ffffff;
+}
+
+.comparison-table tbody tr:nth-child(even) td {
+    background: #f7f9fa;
+}
+
+.comparison-table small {
+    display: block;
+    margin-top: 4px;
+    color: #d7e4e3;
+    font-weight: normal;
+}
+
+.worker-detail-link {
+    padding: 2px 4px;
+    border: 0;
+    border-bottom: 1px solid #ffffff;
+    background: transparent;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.worker-detail-link:hover,
+.worker-detail-link:focus {
+    color: #d8f0a9;
+    outline: 2px solid #d8f0a9;
+    outline-offset: 2px;
+}
+
+.variability {
+    display: inline-block;
+    min-width: 42px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.variability--小 {
+    background: #e5f4eb;
+    color: #176b38;
+}
+
+.variability--中 {
+    background: #fff4ce;
+    color: #805d00;
+}
+
+.variability--大 {
+    background: #fde6e6;
+    color: #a11b1b;
+}
+
+/* ==================================================
+   作業者比較棒ｸﾞﾗﾌ
+   目的：平均時間と1個当たり時間の差を同じ作業者順で確認する
+================================================== */
+.comparison-chart-section {
+    margin-top: 24px;
+}
+
+.comparison-chart-heading {
+    align-items: center;
+}
+
+.metric-switch {
+    display: inline-flex;
+    border: 1px solid #547875;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.metric-button {
+    min-height: 38px;
+    padding: 7px 13px;
+    border: 0;
+    border-right: 1px solid #547875;
+    background: #ffffff;
+    color: #304d4b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.metric-button:last-child {
+    border-right: 0;
+}
+
+.metric-button.is-active {
+    background: #1f6f6a;
+    color: #ffffff;
+}
+
+.worker-bar-chart {
+    position: relative;
+    min-height: 290px;
+    padding: 30px 16px 12px 62px;
+    border: 1px solid #c7d1d4;
+    background: #ffffff;
+    overflow-x: auto;
+}
+
+.bar-axis-label {
+    position: absolute;
+    top: 115px;
+    left: 8px;
+    width: 40px;
+    color: #4c5d62;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.bar-chart-plot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 22px;
+    min-width: max-content;
+    height: 238px;
+    padding: 12px 28px 0 28px;
+    border-left: 2px solid #69777b;
+    border-bottom: 2px solid #69777b;
+    background-image: linear-gradient(to bottom, transparent 49%, #e2e7e9 50%, transparent 51%);
+}
+
+.worker-bar-column {
+    display: grid;
+    grid-template-rows: 28px 190px 36px;
+    align-items: end;
+    justify-items: center;
+    width: 110px;
+    min-width: 110px;
+    height: 254px;
+}
+
+.worker-bar-value {
+    align-self: center;
+    color: #263238;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.worker-bar-fill {
+    width: 54px;
+    min-height: 0;
+    max-height: 190px;
+    border: 1px solid #176963;
+    background: #37a29b;
+    transition: height 180ms ease;
+}
+
+.worker-bar-name {
+    align-self: start;
+    width: 108px;
+    padding-top: 5px;
+    overflow: hidden;
+    color: #263238;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==================================================
+   作業者詳細・履歴・月別推移
+   目的：比較値の根拠となる作業区間を同じ画面で確認する
+================================================== */
+.worker-detail-section {
+    padding-top: 58px;
+    scroll-margin-top: 55px;
+}
+
+.worker-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(150px, 1fr));
+    margin: 0 0 22px 0;
+    border-top: 1px solid #c9d3d6;
+    border-left: 1px solid #c9d3d6;
+}
+
+.worker-detail-grid > div {
+    min-height: 76px;
+    padding: 10px 12px;
+    border-right: 1px solid #c9d3d6;
+    border-bottom: 1px solid #c9d3d6;
+    background: #ffffff;
+}
+
+.worker-detail-grid dt {
+    margin-bottom: 5px;
+    color: #5a676c;
+    font-size: 13px;
+}
+
+.worker-detail-grid dd {
+    margin: 0;
+    color: #263238;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.worker-trend-section,
+.worker-history-section {
+    margin-top: 22px;
+}
+
+.worker-trend-section h3,
+.worker-history-section h3 {
+    margin: 0 0 10px 0;
+    padding-left: 10px;
+    border-left: 5px solid #37a29b;
+    color: #263238;
+    font-size: 18px;
+}
+
+.trend-chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #c7d1d4;
+    background: #ffffff;
+}
+
+.trend-chart {
+    display: block;
+    width: 100%;
+    min-width: 760px;
+    height: 270px;
+}
+
+.trend-axis {
+    stroke: #5c6c70;
+    stroke-width: 2;
+}
+
+.trend-grid-line {
+    stroke: #d9e0e2;
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+}
+
+.trend-line {
+    fill: none;
+    stroke: #1f6f6a;
+    stroke-width: 3;
+}
+
+.trend-point {
+    fill: #c62828;
+    stroke: #ffffff;
+    stroke-width: 2;
+}
+
+.trend-axis-text,
+.trend-month-label,
+.trend-month-value {
+    fill: #3d4b50;
+    font-size: 11px;
+}
+
+.trend-month-value {
+    font-weight: bold;
+}
+
+.worker-history-wrap {
+    width: 100%;
+    max-height: 520px;
+    overflow: auto;
+    border: 1px solid #c7d1d4;
+}
+
+.worker-history-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.worker-history-table th,
+.worker-history-table td {
+    padding: 9px 10px;
+    border-right: 1px solid #d6dee0;
+    border-bottom: 1px solid #d6dee0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.worker-history-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #314846;
+    color: #ffffff;
+}
+
+.worker-history-table tbody tr:nth-child(even) td {
+    background: #f7f9fa;
+}
+
+.empty-table-cell,
+.empty-detail-message {
+    padding: 18px;
+    color: #69777b;
+    text-align: center;
+}
+
+.history-limit-note {
+    margin: 7px 0 0 0;
+    color: #5f6b72;
+    font-size: 13px;
+}
+
+/* ==================================================
+   画面幅対応
+   目的：現場ﾀﾌﾞﾚｯﾄでは条件欄を折り返し、比較表は横ｽｸﾛｰﾙで維持する
+================================================== */
+@media (max-width: 1200px) {
+    .comparison-condition-grid {
+        grid-template-columns: repeat(3, minmax(180px, 1fr));
+    }
+
+    .worker-selection-row { grid-template-columns: minmax(200px, 1fr) minmax(280px, 1.5fr); }
+    .comparison-rank-setting { grid-column: 1 / -1; }
+
+    .worker-detail-grid {
+        grid-template-columns: repeat(3, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .worker-comparison-page {
+        padding: 8px 10px 84px 10px;
+    }
+
+    .comparison-condition-grid,
+    .worker-selection-row,
+    .worker-detail-grid,
+    .calculation-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-rank-setting { grid-column: auto; }
+    .comparison-view-switch { width: 100%; }
+    .comparison-view-button { flex: 1; min-width: 0; }
+    .ranking-row { grid-template-columns: 54px minmax(0, 1fr) auto; padding: 9px 0; }
+    .ranking-value { text-align: right; font-size: 16px; }
+    .ranking-assessment { grid-column: 2; }
+    .ranking-difference { grid-column: 3; }
+    .ranking-sample-note { grid-column: 2 / -1; }
+
+    .comparison-section-heading,
+    .comparison-chart-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .comparison-search-actions {
+        justify-content: stretch;
+    }
+
+    .comparison-search-button,
+    .comparison-reset-button {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+    }
+
+    .metric-switch {
+        width: 100%;
+    }
+
+    .metric-button {
+        flex: 1;
+    }
+}

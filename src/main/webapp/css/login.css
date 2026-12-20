@@ -1,0 +1,146 @@
+@charset "UTF-8";
+/*
+ * ﾛｸﾞｲﾝ画面専用ｽﾀｲﾙ。
+ * dailyAssemblyWork と同じﾌｫｰﾑ幅、ﾌｯﾀｰ位置、select表示寸法に揃える。
+ */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: #2c3338;
+  color: #606468;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 87.5%/1.5em Arial, "Yu Gothic", "Meiryo", sans-serif;
+  margin: 0;
+}
+
+input,
+select {
+  border: none;
+  font-family: Arial, "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.5em;
+  padding: 0;
+  -webkit-appearance: none;
+}
+
+p {
+  line-height: 1.5em;
+}
+
+.login-page {
+  box-sizing: border-box;
+  margin: 56px auto 0;
+  max-width: calc(100vw - 32px);
+  width: 410px;
+}
+
+.login-page__error {
+  background: #4a2529;
+  border: 1px solid #d16b75;
+  border-radius: 3px;
+  color: #f2c6ca;
+  margin-bottom: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.login-page form {
+  margin: auto;
+  padding: 22px 22px 22px 22px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 5px;
+  background: #282e33;
+  border-top: 3px solid #434a52;
+  border-bottom: 3px solid #434a52;
+}
+
+.login-page__field {
+  display: flex;
+  margin-bottom: 1em;
+  width: 100%;
+}
+
+.login-page__icon {
+  flex: 0 0 56px;
+  background-color: #363b41;
+  border-radius: 3px 0px 0px 3px;
+  border-right: 3px solid #434a52;
+  color: #606468;
+  display: block;
+  line-height: 50px;
+  text-align: center;
+  height: 50px;
+}
+
+/* 外部FontAwesomeを使わず、ﾛｰｶﾙCSSの文字表示で入力欄の意味を示す。 */
+.login-page__icon--user::before {
+  content: "ID";
+  font-weight: bold;
+}
+
+.login-page__icon--pin::before {
+  content: "PIN";
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.login-page form input[type="text"],
+.login-page form select {
+  flex: 1 1 auto;
+  background-color: #3b4148;
+  border-radius: 0px 3px 3px 0px;
+  color: #a9a9a9;
+  padding: 0 16px;
+  min-width: 0;
+  width: auto;
+  height: 50px;
+}
+
+.login-page form select {
+  cursor: pointer;
+}
+
+.login-page form input[type="password"] {
+  flex: 1 1 auto;
+  background-color: #3b4148;
+  border-radius: 0px 3px 3px 0px;
+  color: #a9a9a9;
+  padding: 0 16px;
+  min-width: 0;
+  width: auto;
+  height: 50px;
+}
+
+.login-page form input[type="submit"] {
+  background: #b5cd60;
+  border: 0;
+  width: 100%;
+  height: 40px;
+  border-radius: 3px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.login-page form input[type="submit"]:hover {
+  background: #16aa56;
+}
+
+/*
+ * ログイン画面下部のアプリ名表示。
+ * 以前はcommon.cssに分離していたが、footer.jspはログイン画面でのみincludeされているため、
+ * 不要CSS削減のためログイン画面専用CSSへ集約する。
+ */
+.app-footer {
+  color: #8f979e;
+  margin: 18px auto 0;
+  text-align: center;
+  width: 100%;
+}
